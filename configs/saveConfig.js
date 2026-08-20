@@ -1,16 +1,3 @@
-// saveConfig.js
-// Keep this file in the SAME folder as saves.html.
-// Put the actual save files inside the "saves" folder next to this file,
-// then point "path" at them. Edit title, path, and image here.
-// saves.html imports this file automatically.
-// Schema: { title, path, image }
-//   title -> name/label for this save
-//   path  -> relative path to the save file, e.g. "./saves/act1-clear.dat"
-//   image -> a URL or relative path to a thumbnail image for the card
-
-const pref = "./saves/";
-const suff = "/user1.dat";
-
 const saveData = [
   {
     "title": "Lace (Cursed)",
@@ -34,7 +21,7 @@ const saveData = [
   },
   {
     "title": "Lost Lace",
-    "path": "5_Before lost lace",
+    "path": "5_Before lost lace 100%",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV-pkSCtWDhl8ANt-BxnGX8agRJGoemoLDJkVkRShuqw&s=10"
   },
 ];

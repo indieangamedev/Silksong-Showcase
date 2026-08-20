@@ -1,13 +1,3 @@
-// platformConfig.js
-// Keep this file in the SAME folder as platforming.html.
-// Edit title, time, desc, and image here. Add or remove entries freely.
-// platforming.html imports this file automatically.
-// Schema: { title, time, desc, image }
-//   title -> name of the platforming section/challenge
-//   time  -> how long it took you (e.g. "3:12", "45s", "12 tries")
-//   desc  -> your notes on the section
-//   image -> a URL or relative path to an image for the card
-
 const platformData = [
   {
     "title": "Mount Fay",

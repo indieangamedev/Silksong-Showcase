@@ -1,9 +1,3 @@
-// bossConfig.js
-// Keep this file in the SAME folder as index.html.
-// Edit bossName, attempts, description, act, and image here.
-// index.html imports this file automatically.
-// Schema: { bossName, attempts, description, act, image }
-
 const bossData = [
   {
     "bossName": "Moss Mother",
