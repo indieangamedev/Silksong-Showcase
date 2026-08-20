@@ -156,11 +156,11 @@ h1{
   color:var(--text);
 }
 .sub{
-  color:var(--muted);
-  font-size:19px;
+  color:#c2ac8c;
+  font-size:18px;
+  font-weight:500;
   line-height:1.6;
   max-width:680px;
-  font-style:italic;
 }
 
 /* ---------- stone panel, shared by stat/toolbar/card ---------- */
@@ -328,10 +328,10 @@ button.active{
   flex:none;
 }
 .description{
-  color:var(--muted);
+  color:#bda688;
   font-size:14px;
+  font-weight:500;
   line-height:1.55;
-  font-style:italic;
   margin:9px 0 0;
   min-height:18px;
 }
