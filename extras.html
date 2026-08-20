@@ -106,74 +106,6 @@ function numericAttempt(x) {
 
 
 /*
- * Calculate statistics.
- *
- * Unknown attempts such as "??" are ignored
- * for mean / median / mode.
- */
-function stats() {
-
-  const nums = extraData
-    .map(x => numericAttempt(x.attempts))
-    .filter(Number.isFinite);
-
-
-  document.getElementById("count").textContent =
-    extraData.length;
-
-
-  if (!nums.length) {
-    document.getElementById("mean").textContent = "—";
-    document.getElementById("median").textContent = "—";
-    document.getElementById("mode").textContent = "—";
-    return;
-  }
-
-
-  const sorted = [...nums].sort((a, b) => a - b);
-
-
-  const mean =
-    nums.reduce((a, b) => a + b, 0) / nums.length;
-
-
-  document.getElementById("mean").textContent =
-    mean.toFixed(2);
-
-
-  const median =
-    sorted.length % 2
-      ? sorted[(sorted.length - 1) / 2]
-      : (
-          sorted[sorted.length / 2 - 1] +
-          sorted[sorted.length / 2]
-        ) / 2;
-
-
-  document.getElementById("median").textContent =
-    Number.isInteger(median)
-      ? median
-      : median.toFixed(2);
-
-
-  const counts = {};
-
-  nums.forEach(n => {
-    counts[n] = (counts[n] || 0) + 1;
-  });
-
-
-  const max = Math.max(...Object.values(counts));
-
-
-  document.getElementById("mode").textContent =
-    Object.keys(counts)
-      .filter(k => counts[k] === max)
-      .join(", ");
-}
-
-
-/*
  * Render cards.
  */
 function render() {
@@ -192,22 +124,45 @@ function render() {
       String(x.title)
         .toLowerCase()
         .includes(q) ||
-      String(x.desc)
+
+      String(x.desc || "")
         .toLowerCase()
         .includes(q);
 
 
     return matchesCategory && matchesSearch;
+
   });
 
 
+  /*
+   * Sort by attempts when enabled.
+   *
+   * Unknown attempts such as "??"
+   * are kept at the end.
+   */
   if (descending) {
 
-    rows = [...rows].sort(
-      (a, b) =>
-        numericAttempt(b.attempts) -
-        numericAttempt(a.attempts)
-    );
+    rows = [...rows].sort((a, b) => {
+
+      const aAttempts = numericAttempt(a.attempts);
+      const bAttempts = numericAttempt(b.attempts);
+
+      if (!Number.isFinite(aAttempts) && !Number.isFinite(bAttempts)) {
+        return 0;
+      }
+
+      if (!Number.isFinite(aAttempts)) {
+        return 1;
+      }
+
+      if (!Number.isFinite(bAttempts)) {
+        return -1;
+      }
+
+      return bAttempts - aAttempts;
+
+    });
 
   }
 
@@ -221,6 +176,7 @@ function render() {
       '<div class="empty">No matching extras.</div>';
 
     return;
+
   }
 
 
@@ -268,9 +224,11 @@ function render() {
 
         </div>
 
+
         <p class="description"></p>
 
       </div>
+
     `;
 
 
@@ -283,7 +241,9 @@ function render() {
 
 
     grid.appendChild(card);
+
   }
+
 }
 
 
@@ -297,6 +257,7 @@ filters.forEach(btn => {
     filters.forEach(x =>
       x.classList.remove("active")
     );
+
 
     btn.classList.add("active");
 
@@ -337,7 +298,6 @@ sortBtn.addEventListener("click", () => {
 });
 
 
-stats();
 render();
 
 </script>

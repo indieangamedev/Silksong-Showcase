@@ -8,8 +8,10 @@
 </head>
 
 <body>
+
 <header class="hero">
   <div class="container">
+
     <nav class="navbar">
       <a class="nav-link" href="./index.html">Bosses</a>
       <a class="nav-link" href="./platforming.html">Platforming</a>
@@ -19,80 +21,142 @@
     </nav>
 
     <div class="kicker">Sukhman's Silksong Logs</div>
+
     <h1>Screenshots</h1>
-    <p class="sub">Moments worth freezing on the way through Pharloom.</p>
+
+    <p class="sub">
+      Moments worth freezing on the way through Pharloom.
+    </p>
+
   </div>
 </header>
+
 
 <main class="container">
 
   <div class="toolbar">
-    <input id="search" type="search" placeholder="Search screenshots…">
+
+    <input
+      id="search"
+      type="search"
+      placeholder="Search screenshots…"
+    >
+
   </div>
+
 
   <section class="shot-grid" id="grid"></section>
 
 </main>
 
+
 <script type="module">
+
 import screenshotData from "./configs/screenshotConfig.js";
+
 
 const grid = document.getElementById("grid");
 const search = document.getElementById("search");
 
+
 function getTitle(imageUrl) {
+
   try {
+
     const filename = decodeURIComponent(
       new URL(imageUrl).pathname.split("/").pop()
     );
 
+
     return filename.replace(/\.[^/.]+$/, "");
+
   } catch {
+
     return imageUrl;
+
   }
+
 }
 
-function render() {
-  const q = search.value.trim().toLowerCase();
 
-  const rows = screenshotData.filter(x => {
-    const title = getTitle(x);
-    return title.toLowerCase().includes(q);
-  });
+function render() {
+
+  const q =
+    search.value.trim().toLowerCase();
+
+
+  const rows =
+    screenshotData.filter(x => {
+
+      const title = getTitle(x);
+
+      return title
+        .toLowerCase()
+        .includes(q);
+
+    });
+
 
   grid.innerHTML = "";
 
+
   if (!rows.length) {
-    grid.innerHTML = '<div class="empty">No matching screenshots.</div>';
+
+    grid.innerHTML =
+      '<div class="empty">No matching screenshots.</div>';
+
     return;
+
   }
+
 
   for (const x of rows) {
+
     const title = getTitle(x);
 
+
     const card = document.createElement("a");
+
     card.className = "shot-card";
+
     card.href = x;
+
     card.target = "_blank";
+
     card.rel = "noopener";
 
+
     card.innerHTML = `
-      <img src="${x}" alt="${title}" loading="lazy">
+
+      <img
+        src="${x}"
+        alt="${title}"
+        loading="lazy"
+      >
+
       <div class="shade"></div>
+
       <div class="shot-caption"></div>
+
     `;
 
-    card.querySelector(".shot-caption").textContent = title;
+
+    card.querySelector(".shot-caption")
+      .textContent = title;
+
 
     grid.appendChild(card);
+
   }
+
 }
 
-document.getElementById("count").textContent = screenshotData.length;
 
 search.addEventListener("input", render);
 
+
 render();
+
 </script>
 
 </body>

@@ -6,59 +6,155 @@
 <title>Sukhman's Silksong Logs — Save Files</title>
 <link rel="stylesheet" href="./styles.css">
 </head>
+
 <body>
-<header class="hero"><div class="container">
-<nav class="navbar">
-  <a class="nav-link" href="./index.html">Bosses</a>
-  <a class="nav-link" href="./platforming.html">Platforming</a>
-  <a class="nav-link" href="./extras.html">Extras</a>
-  <a class="nav-link active" href="./saves.html">Save Files</a>
-  <a class="nav-link" href="./screenshots.html">Screenshots</a>
-</nav>
-<div class="kicker">Sukhman's Silksong Logs</div>
-<h1>Save Files</h1>
-<p class="sub">Snapshots of the run, kept for backup, sharing, or replaying a favorite stretch.</p>
-</div></header>
+
+<header class="hero">
+  <div class="container">
+
+    <nav class="navbar">
+      <a class="nav-link" href="./index.html">Bosses</a>
+      <a class="nav-link" href="./platforming.html">Platforming</a>
+      <a class="nav-link" href="./extras.html">Extras</a>
+      <a class="nav-link active" href="./saves.html">Save Files</a>
+      <a class="nav-link" href="./screenshots.html">Screenshots</a>
+    </nav>
+
+    <div class="kicker">Sukhman's Silksong Logs</div>
+
+    <h1>Save Files</h1>
+
+    <p class="sub">
+      Snapshots of the run, kept for backup, sharing, or replaying a favorite stretch.
+    </p>
+
+  </div>
+</header>
+
+
 <main class="container">
-<div class="toolbar">
-<input id="search" type="search" placeholder="Search saves…">
-</div>
-<section class="grid" id="grid"></section>
+
+  <div class="toolbar">
+
+    <input
+      id="search"
+      type="search"
+      placeholder="Search saves…"
+    >
+
+  </div>
+
+
+  <section class="grid" id="grid"></section>
+
 </main>
+
+
 <script type="module">
+
 import saveData from "./configs/saveConfig.js";
 
-const grid=document.getElementById("grid");
-const search=document.getElementById("search");
 
-function render(){
-  const q=search.value.trim().toLowerCase();
-  const rows=saveData.filter(x=>String(x.title).toLowerCase().includes(q));
-  grid.innerHTML="";
-  if(!rows.length){grid.innerHTML='<div class="empty">No matching saves.</div>';return;}
-  for(const x of rows){
-    const card=document.createElement("article");
-    card.className="boss-card";
-    card.innerHTML=`
-      <div class="image-wrap">
-        <img src="${x.image}" alt="${x.title}" loading="lazy">
-        <div class="shade"></div>
-      </div>
-      <div class="body">
-        <div class="title-row"><h3></h3></div>
-        <div class="save-actions"><a class="download-btn" download></a></div>
-      </div>`;
-    card.querySelector("h3").textContent=x.title;
-    const link=card.querySelector(".download-btn");
-    link.href=x.path;
-    link.textContent="Download";
-    grid.appendChild(card);
+const grid = document.getElementById("grid");
+const search = document.getElementById("search");
+
+
+function render() {
+
+  const q = search.value.trim().toLowerCase();
+
+
+  const rows = saveData.filter(x =>
+    String(x.title)
+      .toLowerCase()
+      .includes(q)
+  );
+
+
+  grid.innerHTML = "";
+
+
+  if (!rows.length) {
+
+    grid.innerHTML =
+      '<div class="empty">No matching saves.</div>';
+
+    return;
+
   }
+
+
+  for (const x of rows) {
+
+    const card = document.createElement("article");
+
+    card.className = "boss-card";
+
+
+    card.innerHTML = `
+
+      <div class="image-wrap">
+
+        <img
+          src="${x.image}"
+          alt="${x.title}"
+          loading="lazy"
+        >
+
+        <div class="shade"></div>
+
+      </div>
+
+
+      <div class="body">
+
+        <div class="title-row">
+
+          <h3></h3>
+
+        </div>
+
+
+        <div class="save-actions">
+
+          <a
+            class="download-btn"
+            download
+          ></a>
+
+        </div>
+
+      </div>
+
+    `;
+
+
+    card.querySelector("h3").textContent =
+      x.title;
+
+
+    const link =
+      card.querySelector(".download-btn");
+
+
+    link.href = x.path;
+
+    link.textContent = "Download";
+
+
+    grid.appendChild(card);
+
+  }
+
 }
 
-document.getElementById("count").textContent=saveData.length;
-search.addEventListener("input",render);
+
+search.addEventListener("input", render);
+
+
 render();
+
 </script>
+
 </body>
 </html>
