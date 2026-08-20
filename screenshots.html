@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sukhman's Silksong Logs — Screenshots</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="hero"><div class="container">
+<nav class="navbar">
+  <a class="nav-link" href="./index.html">Bosses</a>
+  <a class="nav-link" href="./platforming.html">Platforming</a>
+  <a class="nav-link" href="./extras.html">Extras</a>
+  <a class="nav-link" href="./saves.html">Save Files</a>
+  <a class="nav-link active" href="./screenshots.html">Screenshots</a>
+</nav>
+<div class="kicker">Sukhman's Silksong Logs</div>
+<h1>Screenshots</h1>
+<p class="sub">Moments worth freezing on the way through Pharloom.</p>
+</div></header>
+<main class="container">
+<section class="stats">
+<div class="stat"><div class="value" id="count">0</div><div class="label">Shots</div></div>
+</section>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search screenshots…">
+</div>
+<section class="shot-grid" id="grid"></section>
+</main>
+<script type="module">
+import screenshotData from "./screenshotConfig.js";
+
+const grid=document.getElementById("grid");
+const search=document.getElementById("search");
+
+function render(){
+  const q=search.value.trim().toLowerCase();
+  const rows=screenshotData.filter(x=>String(x.title).toLowerCase().includes(q));
+  grid.innerHTML="";
+  if(!rows.length){grid.innerHTML='<div class="empty">No matching screenshots.</div>';return;}
+  for(const x of rows){
+    const card=document.createElement("a");
+    card.className="shot-card";
+    card.href=x.path;
+    card.target="_blank";
+    card.rel="noopener";
+    card.innerHTML=`
+      <img src="${x.path}" alt="${x.title}" loading="lazy">
+      <div class="shade"></div>
+      <div class="shot-caption"></div>`;
+    card.querySelector(".shot-caption").textContent=x.title;
+    grid.appendChild(card);
+  }
+}
+
+document.getElementById("count").textContent=screenshotData.length;
+search.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>

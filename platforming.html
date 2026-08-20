@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sukhman's Silksong Logs — Platforming</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="hero"><div class="container">
+<nav class="navbar">
+  <a class="nav-link" href="./index.html">Bosses</a>
+  <a class="nav-link active" href="./platforming.html">Platforming</a>
+  <a class="nav-link" href="./extras.html">Extras</a>
+  <a class="nav-link" href="./saves.html">Save Files</a>
+  <a class="nav-link" href="./screenshots.html">Screenshots</a>
+</nav>
+<div class="kicker">Sukhman's Silksong Logs</div>
+<h1>Platforming</h1>
+<p class="sub">Every rope swing, needle dash, and vertical climb logged along the way through Pharloom.</p>
+</div></header>
+<main class="container">
+<section class="stats">
+<div class="stat"><div class="value" id="count">0</div><div class="label">Sections</div></div>
+</section>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search a section…">
+</div>
+<section class="grid" id="grid"></section>
+</main>
+<script type="module">
+import platformData from "./platformConfig.js";
+
+const grid=document.getElementById("grid");
+const search=document.getElementById("search");
+
+function render(){
+  const q=search.value.trim().toLowerCase();
+  const rows=platformData.filter(x=>
+    String(x.title).toLowerCase().includes(q) ||
+    String(x.desc||"").toLowerCase().includes(q)
+  );
+  grid.innerHTML="";
+  if(!rows.length){grid.innerHTML='<div class="empty">No matching sections.</div>';return;}
+  for(const x of rows){
+    const card=document.createElement("article");
+    card.className="boss-card";
+    card.innerHTML=`
+      <div class="image-wrap">
+        <img src="${x.image}" alt="${x.title}" loading="lazy">
+        <div class="shade"></div>
+        <span class="time-badge"></span>
+      </div>
+      <div class="body">
+        <div class="title-row"><h3></h3></div>
+        <p class="description"></p>
+      </div>`;
+    card.querySelector("h3").textContent=x.title;
+    card.querySelector(".time-badge").textContent=x.time||"";
+    card.querySelector(".description").textContent=x.desc||"";
+    grid.appendChild(card);
+  }
+}
+
+document.getElementById("count").textContent=platformData.length;
+search.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>

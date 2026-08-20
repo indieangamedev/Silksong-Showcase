@@ -8,6 +8,13 @@
 </head>
 <body>
 <header class="hero"><div class="container">
+<nav class="navbar">
+  <a class="nav-link active" href="./index.html">Bosses</a>
+  <a class="nav-link" href="./platforming.html">Platforming</a>
+  <a class="nav-link" href="./extras.html">Extras</a>
+  <a class="nav-link" href="./saves.html">Save Files</a>
+  <a class="nav-link" href="./screenshots.html">Screenshots</a>
+</nav>
 <div class="kicker">Sukhman's Silksong Logs</div>
 <h1>Bosses</h1>
 <p class="sub">Every boss felled on the road through Pharloom, logged one needle-scarred fight at a time.</p>
@@ -30,7 +37,7 @@
 <section class="grid" id="grid"></section>
 </main>
 <script type="module">
-import bossData from "./config.js";
+import bossData from "./bossConfig.js";
 
 const grid=document.getElementById("grid");
 const search=document.getElementById("search");
