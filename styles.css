@@ -106,7 +106,9 @@ body{
   top:0; left:0; right:0;
   z-index:1000;
   display:flex;
-  flex-wrap:wrap;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  scrollbar-width:none;
   align-items:center;
   gap:2px;
   width:100%;
@@ -116,6 +118,8 @@ body{
   border-bottom:1px solid var(--line);
   box-shadow:0 1px 0 rgba(233,220,192,.04);
 }
+.navbar::-webkit-scrollbar{display:none}
+.nav-link{white-space:nowrap}
 .nav-link{
   font-family:'Spectral SC',serif;
   font-size:14px;
