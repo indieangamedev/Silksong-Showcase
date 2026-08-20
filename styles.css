@@ -172,9 +172,9 @@ h1{
 }
 
 /* hand-drawn ink corner brackets, echoing the game's carved
-   stone menu frames — the one place ornament is spent */
-.stat,.boss-card,.shot-card{position:relative}
-.stat::before,.boss-card::before,.shot-card::before{
+   stone menu frames — kept on the stat panels only */
+.stat{position:relative}
+.stat::before{
   content:"";
   position:absolute;
   top:6px;left:6px;
@@ -185,7 +185,7 @@ h1{
   pointer-events:none;
   z-index:3;
 }
-.stat::after,.boss-card::after,.shot-card::after{
+.stat::after{
   content:"";
   position:absolute;
   bottom:6px;right:6px;
@@ -270,6 +270,7 @@ button.active{
   padding-bottom:70px;
 }
 .boss-card{
+  position:relative;
   overflow:hidden;
   border-radius:2px;
   transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
@@ -392,6 +393,7 @@ button.active{
   padding-bottom:70px;
 }
 .shot-card{
+  position:relative;
   display:block;
   overflow:hidden;
   border-radius:2px;
