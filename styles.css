@@ -1,21 +1,21 @@
 /* ============================================================
-   Silksong Boss Log — stylesheet v3
-   Grounded in the real game, not vibes:
-   - Type: Cinzel stands in for Trajan Pro (the game's real UI font),
-     Cormorant Garamond stands in for Perpetua (the game's real
-     dialogue font) — those are Team Cherry's actual typefaces.
+   Silksong Boss Log — stylesheet v4
+   Fonts: Cinzel/Cormorant Garamond were too thin and high-contrast
+   to read well at UI sizes, so swapped to Spectral / Spectral SC
+   (headings + small-caps UI chrome) and EB Garamond (body) — same
+   classic-serif register, bigger x-height, real weight range,
+   holds up at 11-13px instead of going spindly.
    - Palette: Hornet's bone-cream mask, brick/rust cloak red,
      aged brass trim, ink-black stonework.
    - Panels read as aged stone tablets, not flat dark cards.
-   - Corners get hand-drawn ink brackets, echoing the game's
-     carved-stone menu frames, instead of a generic clip.
+   - Corners get hand-drawn ink brackets on stat panels only.
    - Signature motif: one stitched silk-thread rule.
    - Drop hornet-logo.png (grab it from Team Cherry's official
      press kit at hollowknightsilksong.com) next to this file to
      replace the placeholder mark — see .brand-mark below.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Spectral+SC:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
 :root{
   --bg:#100a08;
@@ -54,7 +54,7 @@ body{
     repeating-radial-gradient(circle at 50% 50%, rgba(233,220,192,.018) 0 2px, transparent 2px 5px),
     var(--bg);
   color:var(--text);
-  font-family:'Cormorant Garamond',Georgia,serif;
+  font-family:'EB Garamond',Georgia,serif;
   font-size:17px;
   min-height:100vh;
 }
@@ -82,7 +82,7 @@ body{
 }
 .brand-mark img{width:100%;height:100%;object-fit:contain;display:block}
 .brand-name{
-  font-family:'Cinzel',serif;
+  font-family:'Spectral SC',serif;
   font-size:13px;
   font-weight:600;
   letter-spacing:.22em;
@@ -123,7 +123,7 @@ body{
   box-shadow:0 1px 0 rgba(233,220,192,.04);
 }
 .nav-link{
-  font-family:'Cinzel',serif;
+  font-family:'Spectral SC',serif;
   font-size:12px;
   font-weight:600;
   letter-spacing:.12em;
@@ -139,7 +139,7 @@ body{
 .nav-link.active{color:var(--text);border-bottom-color:var(--thread)}
 
 .kicker{
-  font-family:'Cinzel',serif;
+  font-family:'Spectral SC',serif;
   font-size:12px;
   text-transform:uppercase;
   letter-spacing:.32em;
@@ -147,7 +147,7 @@ body{
   font-weight:600;
 }
 h1{
-  font-family:'Cinzel',serif;
+  font-family:'Spectral',serif;
   font-size:clamp(38px,6.4vw,68px);
   line-height:1.03;
   letter-spacing:.01em;
@@ -206,7 +206,7 @@ h1{
 }
 .stat{padding:19px 18px 17px}
 .value{
-  font-family:'Cinzel',serif;
+  font-family:'Spectral',serif;
   font-size:26px;
   font-weight:600;
   color:var(--text);
@@ -217,7 +217,7 @@ h1{
   text-transform:uppercase;
   letter-spacing:.15em;
   margin-top:6px;
-  font-family:'Cinzel',serif;
+  font-family:'Spectral SC',serif;
   font-weight:600;
 }
 
@@ -235,7 +235,7 @@ input{
   border:1px solid var(--line);
   border-radius:2px;
   padding:11px 14px;
-  font-family:'Cormorant Garamond',serif;
+  font-family:'EB Garamond',serif;
   font-size:16px;
 }
 input::placeholder{color:var(--gold-soft)}
@@ -247,7 +247,7 @@ button{
   border:1px solid var(--line);
   border-radius:2px;
   padding:10px 16px;
-  font-family:'Cinzel',serif;
+  font-family:'Spectral SC',serif;
   font-size:12px;
   letter-spacing:.06em;
   font-weight:600;
@@ -291,7 +291,7 @@ button.active{
   background:var(--crimson);
   border-left:2px solid var(--thread);
   padding:6px 12px 6px 10px;
-  font-family:'Cinzel',serif;
+  font-family:'Spectral SC',serif;
   font-size:11px;
   font-weight:600;
   letter-spacing:.02em;
@@ -303,7 +303,7 @@ button.active{
   background:var(--ink);
   border-right:2px solid var(--gold-soft);
   padding:6px 12px 6px 10px;
-  font-family:'Cinzel',serif;
+  font-family:'Spectral SC',serif;
   font-size:11px;
   font-weight:600;
   letter-spacing:.08em;
@@ -315,14 +315,14 @@ button.active{
 .title-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .title-row h3{
   margin:0;
-  font-family:'Cinzel',serif;
+  font-family:'Spectral',serif;
   font-size:16px;
   font-weight:600;
   letter-spacing:.005em;
 }
 .title-row strong{
   color:var(--gold);
-  font-family:'Cinzel',serif;
+  font-family:'Spectral SC',serif;
   font-size:13px;
   font-weight:600;
   flex:none;
@@ -341,7 +341,7 @@ button.active{
   text-align:center;
   padding:70px;
   grid-column:1/-1;
-  font-family:'Cinzel',serif;
+  font-family:'Spectral SC',serif;
   font-size:13px;
   letter-spacing:.1em;
   text-transform:uppercase;
@@ -377,7 +377,7 @@ button.active{
   border:1px solid var(--line-strong);
   border-radius:2px;
   padding:8px 15px;
-  font-family:'Cinzel',serif;
+  font-family:'Spectral SC',serif;
   font-size:11px;
   letter-spacing:.08em;
   text-transform:uppercase;
@@ -407,7 +407,7 @@ button.active{
 .shot-caption{
   position:absolute;left:0;right:0;bottom:0;
   padding:12px 14px;
-  font-family:'Cinzel',serif;
+  font-family:'Spectral SC',serif;
   font-size:12px;
   letter-spacing:.03em;
   color:var(--text);
