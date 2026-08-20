@@ -47,7 +47,7 @@ body{
 
 /* ---------- hero ---------- */
 .hero{
-  padding:70px 0 34px;
+  padding:110px 0 34px;
   position:relative;
 }
 .hero::after{
@@ -181,13 +181,8 @@ h1{
   gap:10px;
   margin:26px 0 20px;
 
-  position:sticky;
-  top:calc(var(--navbar-height) + 10px);
-
-  z-index:50;
-
   padding:11px;
-  background:rgba(18,10,13,.94);
+  background:rgba(18,10,13,.86);
   backdrop-filter:blur(16px);
   border:1px solid var(--line);
   border-radius:6px;
