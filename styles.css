@@ -61,46 +61,32 @@ body{
 
 .container{width:min(1400px,calc(100% - 40px));margin:auto}
 
-/* ---------- brand mark ---------- */
-.brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  margin-right:auto;
-  padding:8px 4px;
-}
-/* Placeholder emblem — swap for the official Hornet art yourself:
-   <span class="brand-mark"><img src="hornet-logo.png" alt=""></span>
-   The mask/needle mark below is a stand-in, not official art. */
-/* Drop your hornet-logo.png next to this file and it shows up here
-   automatically — no HTML change needed beyond having this element
-   somewhere in your nav, e.g. <span class="brand-mark"></span> */
-.brand-mark{
-  width:26px;
-  height:30px;
-  flex:none;
-  background:url('hornet-logo.png') center/contain no-repeat;
-}
-.brand-mark:empty{
-  /* fallback placeholder mark if hornet-logo.png isn't there yet */
-  background:none;
-  -webkit-mask:url('hornet-mono.svg') center/contain no-repeat;
-  mask:url('hornet-mono.svg') center/contain no-repeat;
-  background-color:var(--gold);
-}
-.brand-name{
-  font-family:'Spectral SC',serif;
-  font-size:14px;
-  font-weight:600;
-  letter-spacing:.22em;
-  text-transform:uppercase;
-  color:var(--text);
-}
-
 /* ---------- hero ---------- */
 .hero{
   padding:104px 0 30px;
   position:relative;
+}
+.hero-row{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:40px;
+}
+.hero-text{flex:1;min-width:0}
+/* Drop your hornet-logo.png next to this file — this <img> is what
+   picks it up, no CSS background trick needed. See index.html for
+   the markup: <img class="hero-mark" src="hornet-logo.png" alt=""> */
+.hero-mark{
+  flex:none;
+  width:200px;
+  height:auto;
+  max-height:260px;
+  object-fit:contain;
+  filter:drop-shadow(0 16px 28px rgba(0,0,0,.55));
+}
+@media(max-width:900px){
+  .hero-row{flex-direction:column;align-items:flex-start}
+  .hero-mark{display:none}
 }
 .hero::after{
   content:"";
