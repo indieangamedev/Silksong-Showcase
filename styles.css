@@ -85,8 +85,9 @@ body{
   filter:drop-shadow(0 16px 28px rgba(0,0,0,.55));
 }
 @media(max-width:900px){
-  .hero-row{flex-direction:column;align-items:flex-start}
-  .hero-mark{display:none}
+  .hero-row{flex-direction:column-reverse;align-items:center;text-align:center;gap:18px}
+  .hero-mark{width:130px;max-height:170px}
+  .hero-text .sub{margin-left:auto;margin-right:auto}
 }
 .hero::after{
   content:"";
