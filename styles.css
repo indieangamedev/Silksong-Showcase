@@ -72,15 +72,22 @@ body{
 /* Placeholder emblem — swap for the official Hornet art yourself:
    <span class="brand-mark"><img src="hornet-logo.png" alt=""></span>
    The mask/needle mark below is a stand-in, not official art. */
+/* Drop your hornet-logo.png next to this file and it shows up here
+   automatically — no HTML change needed beyond having this element
+   somewhere in your nav, e.g. <span class="brand-mark"></span> */
 .brand-mark{
-  width:22px;
-  height:26px;
+  width:26px;
+  height:30px;
   flex:none;
-  background:var(--gold);
+  background:url('hornet-logo.png') center/contain no-repeat;
+}
+.brand-mark:empty{
+  /* fallback placeholder mark if hornet-logo.png isn't there yet */
+  background:none;
   -webkit-mask:url('hornet-mono.svg') center/contain no-repeat;
   mask:url('hornet-mono.svg') center/contain no-repeat;
+  background-color:var(--gold);
 }
-.brand-mark img{width:100%;height:100%;object-fit:contain;display:block}
 .brand-name{
   font-family:'Spectral SC',serif;
   font-size:14px;
