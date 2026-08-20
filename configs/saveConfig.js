@@ -1,3 +1,6 @@
+const pref = "./saves/";
+const suff = "/user1.dat";
+
 const saveData = [
   {
     "title": "Lace (Cursed)",
