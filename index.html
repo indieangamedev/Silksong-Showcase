@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silksong Boss Attempts — 58 Hour Run</title>
+<style>
+:root {
+  --bg:#08090c; --panel:#11141a; --panel2:#171b23; --text:#f3f4f6; --muted:#9299a8;
+  --line:rgba(255,255,255,.09); --accent:#ef4f86; --accent2:#9d7cff; --gold:#e7c875;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+ radial-gradient(circle at 15% 0%,rgba(157,124,255,.14),transparent 30rem),
+ radial-gradient(circle at 90% 10%,rgba(239,79,134,.11),transparent 28rem),
+ var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.container{width:min(1400px,calc(100% - 40px));margin:auto}
+.hero{padding:70px 0 35px;position:relative}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);font-weight:800}
+h1{font-size:clamp(42px,7vw,84px);line-height:.92;margin:12px 0 18px;letter-spacing:-.055em}
+.hero p{max-width:720px;color:var(--muted);font-size:17px;line-height:1.6;margin:0}
+.badge{display:inline-flex;gap:8px;align-items:center;margin-top:25px;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);font-weight:700;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:25px 0 34px}
+.stat{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px}
+.stat .value{font-size:30px;font-weight:900;letter-spacing:-.03em}
+.stat .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin-top:5px}
+.toolbar{position:sticky;top:12px;z-index:5;display:flex;gap:10px;flex-wrap:wrap;padding:12px;border:1px solid var(--line);background:rgba(11,13,17,.82);backdrop-filter:blur(18px);border-radius:18px;margin-bottom:24px}
+input,button,select{font:inherit}
+input{flex:1;min-width:220px;background:#0b0d11;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px 14px;outline:none}
+button{cursor:pointer;background:#151922;color:#dfe3ea;border:1px solid var(--line);border-radius:11px;padding:11px 14px;font-weight:800}
+button.active{background:var(--text);color:#0b0d11}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;padding-bottom:60px}
+.boss-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.22s transform,.22s border-color,.22s box-shadow}
+.boss-card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.2);box-shadow:0 18px 45px rgba(0,0,0,.35)}
+.image-wrap{height:210px;position:relative;overflow:hidden;background:linear-gradient(135deg,#252a35,#111)}
+.image-wrap img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) contrast(1.05)}
+.image-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,12,.92),transparent 58%)}
+.act-pill,.attempt-pill{position:absolute;top:10px;padding:6px 9px;border-radius:999px;font-size:11px;font-weight:900;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12)}
+.act-pill{left:10px;background:rgba(8,9,12,.7);color:#ddd}
+.attempt-pill{right:10px;background:rgba(239,79,134,.86);color:#fff}
+.card-body{padding:15px 16px 16px}
+.boss-title-row{display:flex;justify-content:space-between;gap:10px;align-items:start}
+h3{margin:0;font-size:17px;letter-spacing:-.02em}
+.score{font-weight:900;color:var(--gold);font-size:15px}
+.note{color:var(--muted);font-size:12px;line-height:1.45;margin:8px 0 0}
+.wiki-link{display:inline-block;margin-top:12px;color:#c8baff;text-decoration:none;font-size:11px;font-weight:800}
+.wiki-link:hover{text-decoration:underline}
+.boss-card.brutal{border-color:rgba(239,79,134,.25)}
+.footer{border-top:1px solid var(--line);padding:30px 0 60px;color:var(--muted);font-size:12px;line-height:1.6}
+.empty{display:none;padding:60px;text-align:center;color:var(--muted);grid-column:1/-1}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:750px){.container{width:min(100% - 24px,1400px)}.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.hero{padding-top:45px}}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.image-wrap{height:230px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="container">
+  <div class="kicker">Personal Silksong Boss Log</div>
+  <h1>58 Hours.<br><span style="color:var(--accent)">46 fights.</span></h1>
+  <p>Your complete boss-attempt record, turned into a dark Silksong-style gallery. Every entry below comes from your uploaded log; ranges are kept exactly as written.</p>
+  <div class="badge"><span class="dot"></span> Only Lost Lace remains</div>
+</div>
+</header>
+
+<main class="container">
+<section class="stats">
+  <div class="stat"><div class="value">46</div><div class="label">Logged fights</div></div>
+  <div class="stat"><div class="value">4.85</div><div class="label">Mean attempts</div></div>
+  <div class="stat"><div class="value">2</div><div class="label">Median</div></div>
+  <div class="stat"><div class="value">1</div><div class="label">Mode</div></div>
+  <div class="stat"><div class="value">9.20</div><div class="label">Population SD</div></div>
+</section>
+
+<div class="toolbar">
+  <input id="search" type="search" placeholder="Search a boss…">
+  <button class="filter active" data-filter="all">All</button>
+  <button class="filter" data-filter="act 1">Act 1</button>
+  <button class="filter" data-filter="act 2">Act 2</button>
+  <button class="filter" data-filter="act 3">Act 3</button>
+  <button class="filter" data-filter="memory">Memory</button>
+  <button id="sortBtn">Sort: Log order</button>
+</div>
+
+<section class="grid" id="grid">
+
+    <article class="boss-card low" data-name="moss mother" data-attempts="1" data-act="act 1">
+      <div class="image-wrap">
+        <img src="https://www.shacknews.com/article/145796/how-to-beat-moss-mother-in-hollow-knight-silksong"
+             alt="Moss Mother"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Moss+Mother+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 1</span>
+        <span class="attempt-pill">1 attempt</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Moss Mother</h3>
+          <span class="score">1</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Moss_Mother" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card high" data-name="bell beast" data-attempts="5.5" data-act="act 1">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Hollow+Knight+Silksong+Bell+Beast+boss"
+             alt="Bell Beast"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Bell+Beast+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 1</span>
+        <span class="attempt-pill">5–6 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Bell Beast</h3>
+          <span class="score">5.5</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Bell_Beast" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card mid" data-name="craggler" data-attempts="2.5" data-act="act 1">
+      <div class="image-wrap">
+        <img src="https://www.gamerguides.com/assets/media/24/230262/craggler-0d7abdb0.jpg"
+             alt="Craggler"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Craggler+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 1</span>
+        <span class="attempt-pill">2–3 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Craggler</h3>
+          <span class="score">2.5</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Craggler" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card high" data-name="fourth chorus" data-attempts="5.5" data-act="act 1">
+      <div class="image-wrap">
+        <img src="https://www.gamereactor.eu/media/81/hollowknight_4658173b.png"
+             alt="Fourth Chorus"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Fourth+Chorus+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 1</span>
+        <span class="attempt-pill">5–6 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Fourth Chorus</h3>
+          <span class="score">5.5</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Fourth_Chorus" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="lace" data-attempts="1" data-act="act 1">
+      <div class="image-wrap">
+        <img src="https://assetsio.gnwcdn.com/Silksong-Lace-Cradle---Parry.jpg?auto=webp&amp;fit=bounds&amp;format=jpg&amp;height=2048&amp;quality=85&amp;width=2048"
+             alt="Lace"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Lace+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 1</span>
+        <span class="attempt-pill">1 attempt</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Lace</h3>
+          <span class="score">1</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Lace" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card high" data-name="sister splinter" data-attempts="12" data-act="act 1">
+      <div class="image-wrap">
+        <img src="https://static0.srcdn.com/wordpress/wp-content/uploads/2025/09/sister-splinter-boss-fight-hollow-knight-silksong.jpg?fit=crop&amp;h=900&amp;w=1600"
+             alt="Sister Splinter"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Sister+Splinter+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 1</span>
+        <span class="attempt-pill">12 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Sister Splinter</h3>
+          <span class="score">12</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Sister_Splinter" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card high" data-name="skull tyrant" data-attempts="7.5" data-act="act 1">
+      <div class="image-wrap">
+        <img src="https://staticg.sportskeeda.com/editor/2025/09/ed618-17570702457562-1920.jpg?w=1200"
+             alt="Skull Tyrant"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Skull+Tyrant+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 1</span>
+        <span class="attempt-pill">7–8 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Skull Tyrant</h3>
+          <span class="score">7.5</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Skull_Tyrant" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card brutal" data-name="widow" data-attempts="14" data-act="act 1">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Widow+Hollow+Knight+Silksong+boss"
+             alt="Widow"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Widow+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 1</span>
+        <span class="attempt-pill">13–15 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Widow</h3>
+          <span class="score">14</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Widow" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card brutal" data-name="last judge" data-attempts="20" data-act="act 1">
+      <div class="image-wrap">
+        <img src="https://miro.medium.com/v2/resize%3Afit%3A1400/1%2Ao-6ob_KSSrotOaBtbn7tGQ.png"
+             alt="Last Judge"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Last+Judge+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 1</span>
+        <span class="attempt-pill">20+ attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Last Judge</h3>
+          <span class="score">20</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Last_Judge" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card high" data-name="cogwork dancers" data-attempts="5.5" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://i0.wp.com/www.rectifygaming.com/wp-content/uploads/2025/09/Cogwork-Dancers-Boss.jpg?resize=800%2C450&amp;ssl=1"
+             alt="Cogwork Dancers"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Cogwork+Dancers+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">5–6 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Cogwork Dancers</h3>
+          <span class="score">5.5</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Cogwork_Dancers" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="great conchflies" data-attempts="2" data-act="act 1">
+      <div class="image-wrap">
+        <img src="https://static.deltiasgaming.com/2025/09/Untitled-design40.jpg"
+             alt="Great Conchflies"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Great+Conchflies+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 1</span>
+        <span class="attempt-pill">2 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Great Conchflies</h3>
+          <span class="score">2</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Great_Conchflies" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card high" data-name="raging conchfly" data-attempts="10" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Raging+Conchfly+Hollow+Knight+Silksong+boss"
+             alt="Raging Conchfly"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Raging+Conchfly+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">10+ attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Raging Conchfly</h3>
+          <span class="score">10</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Raging_Conchfly" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="voltvyrm" data-attempts="2" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Voltvyrm+Hollow+Knight+Silksong+boss"
+             alt="Voltvyrm"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Voltvyrm+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">2 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Voltvyrm</h3>
+          <span class="score">2</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Voltvyrm" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="moorwing" data-attempts="2" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Hollow+Knight+Silksong+Moorwing+boss"
+             alt="Moorwing"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Moorwing+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">2 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Moorwing</h3>
+          <span class="score">2</span>
+        </div>
+        <p class="note">Act 2 attempt.</p>
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Moorwing" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="phantom" data-attempts="2" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://img.game8.co/4272317/caedce26c62343ff90463dfe63cfc870.jpg/poster"
+             alt="Phantom"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Phantom+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">2 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Phantom</h3>
+          <span class="score">2</span>
+        </div>
+        <p class="note">Act 2 attempt.</p>
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Phantom" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="savage beastfly" data-attempts="1" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Hollow+Knight+Silksong+Savage+Beastfly+boss"
+             alt="Savage Beastfly"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Savage+Beastfly+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">1 attempt</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Savage Beastfly</h3>
+          <span class="score">1</span>
+        </div>
+        <p class="note">Act 2; you were pretty overpowered.</p>
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Savage_Beastfly" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card mid" data-name="savage beastfly · rematch" data-attempts="4.5" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Hollow+Knight+Silksong+Savage+Beastfly+boss"
+             alt="Savage Beastfly · Rematch"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Savage+Beastfly+·+Rematch+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">4–5 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Savage Beastfly · Rematch</h3>
+          <span class="score">4.5</span>
+        </div>
+        <p class="note">Act 2 starting version; you found the fight fun.</p>
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Savage_Beastfly" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="garmond and zaza" data-attempts="1" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Garmond+and+Zaza+Hollow+Knight+Silksong+boss"
+             alt="Garmond and Zaza"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Garmond+and+Zaza+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">1 attempt</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Garmond and Zaza</h3>
+          <span class="score">1</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Garmond_and_Zaza" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="father of the flame" data-attempts="2" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://guides4gamers.com/sites/69/screenshots/2025/09/1920/father-of-the-flame.jpg"
+             alt="Father of the Flame"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Father+of+the+Flame+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">2 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Father of the Flame</h3>
+          <span class="score">2</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Father_of_the_Flame" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="trobbio" data-attempts="2" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Trobbio+Hollow+Knight+Silksong+boss"
+             alt="Trobbio"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Trobbio+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">2 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Trobbio</h3>
+          <span class="score">2</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Trobbio" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="signis and gron" data-attempts="2" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://alfabetajuega.com/hero/2025/11/como-derrotar-a-los-hermanos-signis-y-bron-en-hollow-knight-silksong.jpg?width=1200"
+             alt="Signis and Gron"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Signis+and+Gron+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">2 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Signis and Gron</h3>
+          <span class="score">2</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Signis_and_Gron" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="disgraced chef lugoli" data-attempts="1" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://static.deltiasgaming.com/2025/09/Disgraced-Chef-Lugoli-enters-the-arena.jpg"
+             alt="Disgraced Chef Lugoli"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Disgraced+Chef+Lugoli+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">1 attempt</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Disgraced Chef Lugoli</h3>
+          <span class="score">1</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Disgraced_Chef_Lugoli" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="unravelled" data-attempts="1" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Unravelled+Hollow+Knight+Silksong+boss"
+             alt="Unravelled"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Unravelled+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">1 attempt</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Unravelled</h3>
+          <span class="score">1</span>
+        </div>
+        <p class="note">Won with no tools because all shards were finished.</p>
+        <a class="wiki-link" href="https://hollowknight.wiki/w/The_Unravelled" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="broodmother" data-attempts="2" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Broodmother+Hollow+Knight+Silksong+boss"
+             alt="Broodmother"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Broodmother+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">2 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Broodmother</h3>
+          <span class="score">2</span>
+        </div>
+        <p class="note">Spammed tools with Architect.</p>
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Broodmother" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="first sinner" data-attempts="2" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=First+Sinner+Hollow+Knight+Silksong+boss"
+             alt="First Sinner"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=First+Sinner+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">2 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>First Sinner</h3>
+          <span class="score">2</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/First_Sinner" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card brutal" data-name="lace · the cradle" data-attempts="61" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Lace-2+Hollow+Knight+Silksong+boss"
+             alt="Lace · The Cradle"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Lace+·+The+Cradle+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">61 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Lace · The Cradle</h3>
+          <span class="score">61</span>
+        </div>
+        <p class="note">61 tries — cursed, no heals/tools, 8 masks instead of 9.</p>
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Lace" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card high" data-name="grandmother silk" data-attempts="8" data-act="act 2">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Grandmother+Silk+Hollow+Knight+Silksong+boss"
+             alt="Grandmother Silk"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Grandmother+Silk+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 2</span>
+        <span class="attempt-pill">8 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Grandmother Silk</h3>
+          <span class="score">8</span>
+        </div>
+        <p class="note">Fought while cursed.</p>
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Grand_Mother_Silk" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card mid" data-name="second sentinel" data-attempts="5" data-act="act 3">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Second+Sentinel+Hollow+Knight+Silksong+boss"
+             alt="Second Sentinel"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Second+Sentinel+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 3</span>
+        <span class="attempt-pill">5 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Second Sentinel</h3>
+          <span class="score">5</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Second_Sentinel" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card mid" data-name="shakra" data-attempts="4" data-act="act 3">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Shakra+Hollow+Knight+Silksong+boss"
+             alt="Shakra"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Shakra+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 3</span>
+        <span class="attempt-pill">4 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Shakra</h3>
+          <span class="score">4</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Shakra" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="groal the great" data-attempts="1" data-act="act 3">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Groal+the+Great+Hollow+Knight+Silksong+boss"
+             alt="Groal the Great"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Groal+the+Great+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 3</span>
+        <span class="attempt-pill">1 attempt</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Groal the Great</h3>
+          <span class="score">1</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Groal_the_Great" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="bell beast · rematch" data-attempts="2" data-act="act 3">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Hollow+Knight+Silksong+Bell+Beast+boss"
+             alt="Bell Beast · Rematch"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Bell+Beast+·+Rematch+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 3</span>
+        <span class="attempt-pill">2 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Bell Beast · Rematch</h3>
+          <span class="score">2</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Bell_Beast" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="plasmified zango" data-attempts="2" data-act="act 3">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Plasmified+Zango+Hollow+Knight+Silksong+boss"
+             alt="Plasmified Zango"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Plasmified+Zango+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 3</span>
+        <span class="attempt-pill">2 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Plasmified Zango</h3>
+          <span class="score">2</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Plasmified_Zango" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="lost garmond" data-attempts="1" data-act="act 3">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Lost+Garmond+Hollow+Knight+Silksong+boss"
+             alt="Lost Garmond"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Lost+Garmond+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 3</span>
+        <span class="attempt-pill">1 attempt</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Lost Garmond</h3>
+          <span class="score">1</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Lost_Garmond" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card mid" data-name="pinstress" data-attempts="3" data-act="act 3">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Pinstress+Hollow+Knight+Silksong+boss"
+             alt="Pinstress"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Pinstress+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 3</span>
+        <span class="attempt-pill">3 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Pinstress</h3>
+          <span class="score">3</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Pinstress" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="gurr the outcast" data-attempts="1" data-act="act 3">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Gurr+the+Outcast+Hollow+Knight+Silksong+boss"
+             alt="Gurr the Outcast"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Gurr+the+Outcast+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 3</span>
+        <span class="attempt-pill">1 attempt</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Gurr the Outcast</h3>
+          <span class="score">1</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Gurr_the_Outcast" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="crawfather" data-attempts="1" data-act="act 3">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Crawfather+Hollow+Knight+Silksong+boss"
+             alt="Crawfather"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Crawfather+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 3</span>
+        <span class="attempt-pill">1 attempt</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Crawfather</h3>
+          <span class="score">1</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Crawfather" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card mid" data-name="watcher at the edge" data-attempts="5" data-act="act 3">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Watcher+at+the+Edge+Hollow+Knight+Silksong+boss"
+             alt="Watcher at the Edge"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Watcher+at+the+Edge+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 3</span>
+        <span class="attempt-pill">5 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Watcher at the Edge</h3>
+          <span class="score">5</span>
+        </div>
+        <p class="note">Runback caused some trouble.</p>
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Watcher_at_the_Edge" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card mid" data-name="tormented trobbio" data-attempts="4" data-act="act 3">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Tormented+Trobbio+Hollow+Knight+Silksong+boss"
+             alt="Tormented Trobbio"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Tormented+Trobbio+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Act 3</span>
+        <span class="attempt-pill">4 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Tormented Trobbio</h3>
+          <span class="score">4</span>
+        </div>
+        
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Tormented_Trobbio" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="crust king khan" data-attempts="2" data-act="memory">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Crust+King+Khan+Hollow+Knight+Silksong+boss"
+             alt="Crust King Khan"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Crust+King+Khan+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Memory</span>
+        <span class="attempt-pill">2 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Crust King Khan</h3>
+          <span class="score">2</span>
+        </div>
+        <p class="note">First time reaching him after the four gauntlets, with no tools/heals.</p>
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Crust_King_Khann" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="pale stag" data-attempts="1" data-act="memory">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Pale+Stag+Hollow+Knight+Silksong+boss"
+             alt="Pale Stag"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Pale+Stag+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Memory</span>
+        <span class="attempt-pill">1 attempt</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Pale Stag</h3>
+          <span class="score">1</span>
+        </div>
+        <p class="note">First attempt.</p>
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Pale_Stag" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card mid" data-name="clover dancers" data-attempts="3" data-act="memory">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Clover+Dancers+Hollow+Knight+Silksong+boss"
+             alt="Clover Dancers"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Clover+Dancers+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Memory</span>
+        <span class="attempt-pill">3 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Clover Dancers</h3>
+          <span class="score">3</span>
+        </div>
+        <p class="note">Memory boss.</p>
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Clover_Dancers" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="shrine guardian seth" data-attempts="2" data-act="memory">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Shrine+Guardian+Seth+Hollow+Knight+Silksong+boss"
+             alt="Shrine Guardian Seth"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Shrine+Guardian+Seth+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Memory</span>
+        <span class="attempt-pill">2 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Shrine Guardian Seth</h3>
+          <span class="score">2</span>
+        </div>
+        <p class="note">Got lucky.</p>
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Shrine_Guardian_Seth" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card low" data-name="nyleth" data-attempts="1" data-act="memory">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Nyleth+Hollow+Knight+Silksong+boss"
+             alt="Nyleth"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Nyleth+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Memory</span>
+        <span class="attempt-pill">1 attempt</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Nyleth</h3>
+          <span class="score">1</span>
+        </div>
+        <p class="note">First attempt.</p>
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Nyleth" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+    <article class="boss-card mid" data-name="skarrsinger karmelita" data-attempts="4" data-act="memory">
+      <div class="image-wrap">
+        <img src="https://tse1.mm.bing.net/th?q=Hollow+Knight+Silksong+Skarrsinger+Karmelita+boss"
+             alt="Skarrsinger Karmelita"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://tse1.mm.bing.net/th?q=Skarrsinger+Karmelita+Silksong';">
+        <div class="image-shade"></div>
+        <span class="act-pill">Memory</span>
+        <span class="attempt-pill">4 attempts</span>
+      </div>
+      <div class="card-body">
+        <div class="boss-title-row">
+          <h3>Skarrsinger Karmelita</h3>
+          <span class="score">4</span>
+        </div>
+        <p class="note">4 tries.</p>
+        <a class="wiki-link" href="https://hollowknight.wiki/w/Skarrsinger_Karmelita" target="_blank" rel="noopener">Open boss page ↗</a>
+      </div>
+    </article>
+    
+<div class="empty" id="empty">No boss matches that search.</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="container">
+  <strong>Notes:</strong> attempt ranges such as 5–6 were retained from the log. The summary statistics use the midpoint of ranged values and the lower bound for “+” entries, matching the earlier calculation. Images are loaded from public web sources where available, with an image-search fallback for the remaining bosses.
+</div>
+</footer>
+
+<script>
+const cards=[...document.querySelectorAll('.boss-card')];
+const search=document.getElementById('search');
+const filters=[...document.querySelectorAll('.filter')];
+const grid=document.getElementById('grid');
+const empty=document.getElementById('empty');
+let filter='all', descending=false;
+
+function render(){
+  const q=search.value.trim().toLowerCase();
+  let visible=cards.filter(c=>(filter==='all'||c.dataset.act===filter)&&c.dataset.name.includes(q));
+  cards.forEach(c=>c.style.display='none');
+  visible.forEach(c=>c.style.display='block');
+  empty.style.display=visible.length?'none':'block';
+  if(descending){
+    [...visible].sort((a,b)=>+b.dataset.attempts-+a.dataset.attempts).forEach(c=>grid.insertBefore(c,empty));
+  }
+}
+filters.forEach(b=>b.addEventListener('click',()=>{
+  filters.forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  filter=b.dataset.filter; descending=false; document.getElementById('sortBtn').textContent='Sort: Log order'; render();
+}));
+search.addEventListener('input',render);
+document.getElementById('sortBtn').addEventListener('click',()=>{
+  descending=!descending;
+  document.getElementById('sortBtn').textContent=descending?'Sort: Attempts ↓':'Sort: Log order';
+  render();
+});
+render();
+</script>
+</body>
+</html>
