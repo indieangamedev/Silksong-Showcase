@@ -34,7 +34,7 @@ const saveData = [
   },
   {
     "title": "Lost Lace",
-    "path": "5_Before lost lace 100%",
+    "path": "5_Before lost lace",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV-pkSCtWDhl8ANt-BxnGX8agRJGoemoLDJkVkRShuqw&s=10"
   },
 ];
