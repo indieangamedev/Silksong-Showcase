@@ -1,5 +1,5 @@
 const screenshotData = [
-  "https://res.cloudinary.com/rodlgosj/image/upload/v1787333368/Setup.jpg",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787334236/Setup.jpg",
   "https://res.cloudinary.com/rodlgosj/image/upload/v1787233423/Trails_s_end.png",
   "https://res.cloudinary.com/rodlgosj/image/upload/v1787233426/Poshanka.png",
   "https://res.cloudinary.com/rodlgosj/image/upload/v1787233427/Confront_Grandmother_Silk.png",
