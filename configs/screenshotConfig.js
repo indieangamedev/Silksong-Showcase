@@ -21,7 +21,21 @@ const screenshotData = [
   "https://res.cloudinary.com/rodlgosj/image/upload/v1787233423/Seth_who.png",
   "https://res.cloudinary.com/rodlgosj/image/upload/v1787233423/Surface_memento.png",
   "https://res.cloudinary.com/rodlgosj/image/upload/v1787233423/Trails_s_end.png",
-  "https://res.cloudinary.com/rodlgosj/image/upload/v1787233423/Twisted_Child.png"
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787233423/Twisted_Child.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787330795/Lace_again.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787330794/100.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787330794/Lace_felled.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787330794/Grandmother_Silk_again_wth.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787330794/Daughter_of_Hallownest.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787330793/Everbloom.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787330793/Shade_Lord.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787330793/Hollow_Knight.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787330793/Happy_ending.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787330793/Passing_of_the_age.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787330793/Hornet_bro_come_on_smile.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787330792/Mr._Mushroom.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787330792/Wild_card_entry.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1787330792/To_be_continued.png",
 ];
 
 export default screenshotData;
