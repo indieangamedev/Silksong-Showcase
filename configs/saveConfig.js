@@ -27,6 +27,11 @@ const saveData = [
     "path": "5_Before lost lace",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV-pkSCtWDhl8ANt-BxnGX8agRJGoemoLDJkVkRShuqw&s=10"
   },
+  {
+    "title": "100%",
+    "path": "6_100 Percent",
+    "image": "https://res.cloudinary.com/rodlgosj/image/upload/v1787233425/Home_sweet_home.png"
+  },
 ];
 
 saveData.forEach((val) => {
