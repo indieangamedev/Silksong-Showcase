@@ -306,6 +306,13 @@ const bossData = [
     "description": "Absolute peak cinema. The theme, the mechanics, music all so good 😍",
     "act": "Act 3",
     "image": "https://static0.dualshockersimages.com/wordpress/wp-content/uploads/2025/09/hollow-knight-silksong-skarrsinger-karmelita-boss-guide.jpg?w=1600&h=900&fit=crop"
+  },
+  {
+    "bossName": "Lost Lace",
+    "attempts": "6",
+    "description": "Once you go black you never go back. The ending couldn't be more perfect",
+    "act": "Act 3",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV-pkSCtWDhl8ANt-BxnGX8agRJGoemoLDJkVkRShuqw&s=10"
   }
 ];
 
