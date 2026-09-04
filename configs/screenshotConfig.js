@@ -33,6 +33,11 @@ const screenshotData = [
   "https://res.cloudinary.com/rodlgosj/image/upload/v1787330793/Passing_of_the_age.png",
   "https://res.cloudinary.com/rodlgosj/image/upload/v1787330792/Mr._Mushroom.png",
 
+  // slab
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1788519427/Bro_is_cooked.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1788519427/Yup_definitely_cooked.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1788519427/Shouldnt_have_messed_with_Hornet.png",
+
   "https://res.cloudinary.com/rodlgosj/image/upload/v1787233425/Hunter_journal_complete.png",
   "https://res.cloudinary.com/rodlgosj/image/upload/v1787233423/Seth_who.png",
   "https://res.cloudinary.com/rodlgosj/image/upload/v1787233424/All_mementos.png",
