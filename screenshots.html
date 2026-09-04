@@ -76,7 +76,9 @@ function getTitle(imageUrl) {
     );
 
 
-    return filename.replace(/\.[^/.]+$/, "");
+    return filename
+      .replace(/\.[^/.]+$/, "")
+      .replace(/_/g, " ");
 
   } catch {
 
