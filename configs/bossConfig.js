@@ -329,7 +329,7 @@ const bossData = [
     "image": "https://pbs.twimg.com/media/HZntru4XkAALrUv?format=jpg&name=large"
   },
   {
-    "bossName": "Absersham (first encounter",
+    "bossName": "Absersham (first encounter)",
     "attempts": "1",
     "description": "That was something, I think it will come back.",
     "act": "Sea of Sorrow",
