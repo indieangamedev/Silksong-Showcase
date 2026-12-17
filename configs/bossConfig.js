@@ -334,6 +334,13 @@ const bossData = [
     "description": "That was something, I think it will come back.",
     "act": "Sea of Sorrow",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuCZqid8olKlltSNpIMlpAufas0T_nDH-tatdthJKHMZFFkCy0Psj1x8ff&s=10"
+  },
+  {
+    "bossName": "Absersham The Insatiable",
+    "attempts": "9",
+    "description": "Red + Blue = Hollow Purple ~ Purple Cogfly",
+    "act": "Sea of Sorrow",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuCZqid8olKlltSNpIMlpAufas0T_nDH-tatdthJKHMZFFkCy0Psj1x8ff&s=10"
   }
 ];
 
