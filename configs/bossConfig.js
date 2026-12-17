@@ -318,8 +318,22 @@ const bossData = [
     "bossName": "Plasmalax",
     "attempts": "7",
     "description": "The setup was really good. The boss looked bad at first, but it was peak pogo simulator!!💧",
-    "act": "Sea of sorrow",
+    "act": "Sea of Sorrow",
     "image": "https://preview.redd.it/plasmalax-deserves-more-love-v0-4ax2sv3hzs7i1.jpeg?width=640&crop=smart&auto=webp&s=55e8e31dfa69c53328a5af3ee41f7572ee6f7b91"
+  },
+  {
+    "bossName": "Captain Blueblood",
+    "attempts": "1",
+    "description": "The sudden attack was shocking, specially the boss fight after gauntlet. Made it on 1 hp somehow.",
+    "act": "Sea of Sorrow",
+    "image": "https://pbs.twimg.com/media/HZntru4XkAALrUv?format=jpg&name=large"
+  },
+  {
+    "bossName": "Absersham (first encounter",
+    "attempts": "1",
+    "description": "That was something, I think it will come back.",
+    "act": "Sea of Sorrow",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuCZqid8olKlltSNpIMlpAufas0T_nDH-tatdthJKHMZFFkCy0Psj1x8ff&s=10"
   }
 ];
 
