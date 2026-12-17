@@ -313,6 +313,13 @@ const bossData = [
     "description": "Once you go black you never go back. The ending couldn't be more perfect",
     "act": "Act 3",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV-pkSCtWDhl8ANt-BxnGX8agRJGoemoLDJkVkRShuqw&s=10"
+  },
+  {
+    "bossName": "Plasmalax",
+    "attempts": "7",
+    "description": "The setup was really good. The boss looked bad at first, but it was peak pogo simulator!!💧",
+    "act": "Sea of sorrow",
+    "image": "https://preview.redd.it/plasmalax-deserves-more-love-v0-4ax2sv3hzs7i1.jpeg?width=640&crop=smart&auto=webp&s=55e8e31dfa69c53328a5af3ee41f7572ee6f7b91"
   }
 ];
 
