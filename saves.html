@@ -35,10 +35,8 @@
 
       <img class="hero-mark" src="./hornet-logo.png" alt="Hornet">
     </div>
-
   </div>
 </header>
-
 
 <main class="container">
 
@@ -52,25 +50,21 @@
 
   </div>
 
-
   <section class="grid" id="grid"></section>
 
 </main>
 
-
 <script type="module">
 
 import saveData from "./configs/saveConfig.js";
-
+import { formatConfigText } from "./textConfig.js";
 
 const grid = document.getElementById("grid");
 const search = document.getElementById("search");
 
-
 function render() {
 
   const q = search.value.trim().toLowerCase();
-
 
   const rows = saveData.filter(x =>
     String(x.title)
@@ -78,9 +72,7 @@ function render() {
       .includes(q)
   );
 
-
   grid.innerHTML = "";
-
 
   if (!rows.length) {
 
@@ -91,13 +83,11 @@ function render() {
 
   }
 
-
   for (const x of rows) {
 
     const card = document.createElement("article");
 
     card.className = "boss-card";
-
 
     card.innerHTML = `
 
@@ -113,7 +103,6 @@ function render() {
 
       </div>
 
-
       <div class="body">
 
         <div class="title-row">
@@ -121,7 +110,6 @@ function render() {
           <h3></h3>
 
         </div>
-
 
         <div class="save-actions">
 
@@ -136,19 +124,15 @@ function render() {
 
     `;
 
-
-    card.querySelector("h3").textContent =
-      x.title;
-
+    const title = card.querySelector("h3");
+    title.textContent = formatConfigText(x.title);
+    title.style.whiteSpace = "pre-line";
 
     const link =
       card.querySelector(".download-btn");
 
-
     link.href = x.path;
-
     link.textContent = "Download";
-
 
     grid.appendChild(card);
 
@@ -156,9 +140,7 @@ function render() {
 
 }
 
-
 search.addEventListener("input", render);
-
 
 render();
 

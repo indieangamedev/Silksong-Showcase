@@ -32,6 +32,7 @@
 </main>
 <script type="module">
 import platformData from "./configs/platformConfig.js";
+import { formatConfigText } from "./textConfig.js";
 
 const grid=document.getElementById("grid");
 const search=document.getElementById("search");
@@ -57,9 +58,19 @@ function render(){
         <div class="title-row"><h3></h3></div>
         <p class="description"></p>
       </div>`;
-    card.querySelector("h3").textContent=x.title;
-    card.querySelector(".time-badge").textContent=x.time||"";
-    card.querySelector(".description").textContent=x.desc||"";
+
+    const title = card.querySelector("h3");
+    title.textContent = formatConfigText(x.title);
+    title.style.whiteSpace = "pre-line";
+
+    const time = card.querySelector(".time-badge");
+    time.textContent = formatConfigText(x.time || "");
+    time.style.whiteSpace = "pre-line";
+
+    const description = card.querySelector(".description");
+    description.textContent = formatConfigText(x.desc || "");
+    description.style.whiteSpace = "pre-line";
+
     grid.appendChild(card);
   }
 }

@@ -43,6 +43,7 @@
 </main>
 <script type="module">
 import bossData from "./configs/bossConfig.js";
+import { formatConfigText } from "./textConfig.js";
 
 const grid=document.getElementById("grid");
 const search=document.getElementById("search");
@@ -88,15 +89,29 @@ function render(){
       <div class="image-wrap">
         <img src="${x.image}" alt="${x.bossName}" loading="lazy">
         <div class="shade"></div>
-        <span class="act">${x.act}</span>
-        <span class="attempt">${x.attempts} ${String(x.attempts)==="1"?"attempt":"attempts"}</span>
+        <span class="act"></span>
+        <span class="attempt"></span>
       </div>
       <div class="body">
         <div class="title-row"><h3></h3><strong>${Number.isFinite(n)?n:""}</strong></div>
         <p class="description"></p>
       </div>`;
-    card.querySelector("h3").textContent=x.bossName;
-    card.querySelector(".description").textContent=x.description||"";
+
+    const act = card.querySelector(".act");
+    act.textContent = formatConfigText(x.act);
+    act.style.whiteSpace = "pre-line";
+
+    const attempt = card.querySelector(".attempt");
+    attempt.textContent = `${formatConfigText(x.attempts)} ${String(x.attempts)==="1"?"attempt":"attempts"}`;
+
+    const title = card.querySelector("h3");
+    title.textContent = formatConfigText(x.bossName);
+    title.style.whiteSpace = "pre-line";
+
+    const description = card.querySelector(".description");
+    description.textContent = formatConfigText(x.description || "");
+    description.style.whiteSpace = "pre-line";
+
     grid.appendChild(card);
   }
 }

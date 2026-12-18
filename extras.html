@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -22,23 +23,17 @@
 
     <div class="hero-row">
       <div class="hero-text">
-
         <div class="kicker">Sukhman's Silksong Logs</div>
-
         <h1>Extras</h1>
-
         <p class="sub">
           Gauntlets, races and flea games logged along the road through Pharloom.
         </p>
-
       </div>
-
       <img class="hero-mark" src="./hornet-logo.png" alt="Hornet">
     </div>
 
   </div>
 </header>
-
 
 <main class="container">
 
@@ -72,35 +67,23 @@
 
   </div>
 
-
   <section class="grid" id="grid"></section>
 
 </main>
 
-
 <script type="module">
 
 import extraData from "./configs/extraConfig.js";
-
+import { formatConfigText } from "./textConfig.js";
 
 const grid = document.getElementById("grid");
 const search = document.getElementById("search");
 const filters = [...document.querySelectorAll(".filter")];
 const sortBtn = document.getElementById("sort");
 
-
 let currentCategory = "all";
 let descending = false;
 
-
-/*
- * Converts attempts into a number.
- *
- * Examples:
- *   5       -> 5
- *   "5"     -> 5
- *   "??"    -> NaN
- */
 function numericAttempt(x) {
 
   if (typeof x === "number") {
@@ -112,21 +95,15 @@ function numericAttempt(x) {
   return match ? Number(match[0]) : NaN;
 }
 
-
-/*
- * Render cards.
- */
 function render() {
 
   const q = search.value.trim().toLowerCase();
-
 
   let rows = extraData.filter(x => {
 
     const matchesCategory =
       currentCategory === "all" ||
       x.category === currentCategory;
-
 
     const matchesSearch =
       String(x.title)
@@ -137,18 +114,10 @@ function render() {
         .toLowerCase()
         .includes(q);
 
-
     return matchesCategory && matchesSearch;
 
   });
 
-
-  /*
-   * Sort by attempts when enabled.
-   *
-   * Unknown attempts such as "??"
-   * are kept at the end.
-   */
   if (descending) {
 
     rows = [...rows].sort((a, b) => {
@@ -174,9 +143,7 @@ function render() {
 
   }
 
-
   grid.innerHTML = "";
-
 
   if (!rows.length) {
 
@@ -187,16 +154,13 @@ function render() {
 
   }
 
-
   for (const x of rows) {
 
     const n = numericAttempt(x.attempts);
 
-
     const card = document.createElement("article");
 
     card.className = "boss-card";
-
 
     card.innerHTML = `
 
@@ -210,15 +174,9 @@ function render() {
 
         <div class="shade"></div>
 
-        <span class="attempt">
-          ${x.attempts}
-          ${String(x.attempts) === "1"
-            ? "attempt"
-            : "attempts"}
-        </span>
+        <span class="attempt"></span>
 
       </div>
-
 
       <div class="body">
 
@@ -232,21 +190,23 @@ function render() {
 
         </div>
 
-
         <p class="description"></p>
 
       </div>
 
     `;
 
+    const attempt = card.querySelector(".attempt");
+    attempt.textContent =
+      `${formatConfigText(x.attempts)} ${String(x.attempts) === "1" ? "attempt" : "attempts"}`;
 
-    card.querySelector("h3").textContent =
-      x.title;
+    const title = card.querySelector("h3");
+    title.textContent = formatConfigText(x.title);
+    title.style.whiteSpace = "pre-line";
 
-
-    card.querySelector(".description").textContent =
-      x.desc || "";
-
+    const description = card.querySelector(".description");
+    description.textContent = formatConfigText(x.desc || "");
+    description.style.whiteSpace = "pre-line";
 
     grid.appendChild(card);
 
@@ -254,10 +214,6 @@ function render() {
 
 }
 
-
-/*
- * Category filters.
- */
 filters.forEach(btn => {
 
   btn.addEventListener("click", () => {
@@ -266,13 +222,10 @@ filters.forEach(btn => {
       x.classList.remove("active")
     );
 
-
     btn.classList.add("active");
-
 
     currentCategory =
       btn.dataset.category;
-
 
     render();
 
@@ -280,31 +233,20 @@ filters.forEach(btn => {
 
 });
 
-
-/*
- * Search.
- */
 search.addEventListener("input", render);
 
-
-/*
- * Sort.
- */
 sortBtn.addEventListener("click", () => {
 
   descending = !descending;
-
 
   sortBtn.textContent =
     descending
       ? "Sort: Attempts ↓"
       : "Sort: Encounter ↓";
 
-
   render();
 
 });
-
 
 render();
 
