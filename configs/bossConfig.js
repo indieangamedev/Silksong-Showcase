@@ -352,7 +352,7 @@ const bossData = [
   {
     "bossName": "Captain Blueblood (final encounter)",
     "attempts": "4",
-    "description": "\"Strip me of my sadness, landcrawler. May hope reign through your blade.\" ABSOLUTE SHAWWWW!!!!",
+    "description": "\"Strip me of my sadness, landcrawler. May hope reign through your blade.\" \nABSOLUTE SHAWWWW!!!!",
     "act": "Sea of Sorrow",
     "image": "https://pbs.twimg.com/media/HZntru4XkAALrUv?format=jpg&name=large"
   }
