@@ -341,6 +341,13 @@ const bossData = [
     "description": "Red + Blue = Hollow Purple ~ Purple Cogfly",
     "act": "Sea of Sorrow",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuCZqid8olKlltSNpIMlpAufas0T_nDH-tatdthJKHMZFFkCy0Psj1x8ff&s=10"
+  },
+  {
+    "bossName": "Dreadclaw",
+    "attempts": "1",
+    "description": "It was really fun. The adds and rng was good for once. Team cherry is adapting.",
+    "act": "Sea of Sorrow",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLBBpMJSU8SbrrrkFbFnTlN1tC2tBDCADTytwFRZxhBlACh3f8nF-KMe_3&s=10"
   }
 ];
 
