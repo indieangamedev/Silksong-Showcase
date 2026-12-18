@@ -348,6 +348,13 @@ const bossData = [
     "description": "It was really fun. The adds and rng was good for once. Team cherry is adapting.",
     "act": "Sea of Sorrow",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLBBpMJSU8SbrrrkFbFnTlN1tC2tBDCADTytwFRZxhBlACh3f8nF-KMe_3&s=10"
+  },
+  {
+    "bossName": "Captain Blueblood (final encounter)",
+    "attempts": "4",
+    "description": "\"Strip me of my sadness, landcrawler. May hope reign through your blade.\" ABSOLUTE SHAWWWW!!!!",
+    "act": "Sea of Sorrow",
+    "image": "https://pbs.twimg.com/media/HZntru4XkAALrUv?format=jpg&name=large"
   }
 ];
 
