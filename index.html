@@ -33,10 +33,9 @@
 </section>
 <div class="toolbar">
 <input id="search" type="search" placeholder="Search a boss…">
-<button class="filter active" data-act="all">All</button>
-<button class="filter" data-act="Act 1">Act 1</button>
-<button class="filter" data-act="Act 2">Act 2</button>
-<button class="filter" data-act="Act 3">Act 3</button>
+<select id="actFilter" aria-label="Filter by act">
+  <option value="all">All</option>
+</select>
 <button id="sort">Sort: Encounter ↓</button>
 </div>
 <section class="grid" id="grid"></section>
@@ -47,9 +46,21 @@ import { formatConfigText } from "./textConfig.js";
 
 const grid=document.getElementById("grid");
 const search=document.getElementById("search");
-const filters=[...document.querySelectorAll(".filter")];
+const actFilter=document.getElementById("actFilter");
 const sortBtn=document.getElementById("sort");
 let currentAct="all", descending=false;
+
+function buildActOptions(){
+  const acts=[...new Set(
+    bossData.map(x=>x.act).filter(a=>a!==undefined && a!==null && a!=="")
+  )];
+  for(const act of acts){
+    const opt=document.createElement("option");
+    opt.value=act;
+    opt.textContent=formatConfigText(act);
+    actFilter.appendChild(opt);
+  }
+}
 
 function numericAttempt(x) {
     if (typeof x === "number") return x;
@@ -116,12 +127,10 @@ function render(){
   }
 }
 
-filters.forEach(btn=>btn.addEventListener("click",()=>{
-  filters.forEach(x=>x.classList.remove("active"));
-  btn.classList.add("active");
-  currentAct=btn.dataset.act;
+actFilter.addEventListener("change",()=>{
+  currentAct=actFilter.value;
   render();
-}));
+});
 
 search.addEventListener("input",render);
 sortBtn.addEventListener("click",()=>{
@@ -130,6 +139,7 @@ sortBtn.addEventListener("click",()=>{
   render();
 });
 
+buildActOptions();
 stats();
 render();
 </script>

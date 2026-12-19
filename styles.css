@@ -415,3 +415,13 @@ button.active{
 @media(max-width:1050px){.shot-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:750px){.shot-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:500px){.shot-grid{grid-template-columns:1fr}}
+
+#actFilter{
+  padding:.55rem .8rem;
+  border-radius:8px;
+  border:1px solid currentColor;
+  background:inherit;
+  color:inherit;
+  font:inherit;
+  cursor:pointer;
+}
