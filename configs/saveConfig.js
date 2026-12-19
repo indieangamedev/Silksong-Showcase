@@ -45,7 +45,7 @@ const saveData = [
   {
     "title": "After captain Blueblood defeated",
     "path": "9_After captain Blueblood defeated",
-    "image": "https://res.cloudinary.com/rodlgosj/image/upload/v1797701444/Screenshot_2026-12-18_144422.png"
+    "image": "https://res.cloudinary.com/rodlgosj/image/upload/v1797705499/Blueblood_the_goat.png"
   },
   {
     "title": "Plasmidia fight",
@@ -55,7 +55,7 @@ const saveData = [
   {
     "title": "107%",
     "path": "11_107 Percent",
-    "image": "https://res.cloudinary.com/rodlgosj/image/upload/v1797701407/Screenshot_2026-12-19_223759.png"
+    "image": "https://res.cloudinary.com/rodlgosj/image/upload/v1797705505/107.png"
   }
 ];
 
