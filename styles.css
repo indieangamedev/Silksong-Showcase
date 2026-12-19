@@ -462,11 +462,16 @@ button.active{
   }
   #actFilter{
     background-image:none;
-    padding:10px 16px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    min-width:150px;
+    padding:10px 14px 10px 16px;
   }
   #actFilter::picker-icon{
     color:var(--gold);
-    margin-left:12px;
+    margin-left:auto;
     transition:rotate .15s;
   }
   #actFilter:open::picker-icon{rotate:180deg}
