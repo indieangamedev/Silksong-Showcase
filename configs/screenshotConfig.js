@@ -1,5 +1,21 @@
 const screenshotData = [
   "https://res.cloudinary.com/rodlgosj/image/upload/v1787334236/Setup.jpg",
+
+  //sea of sorrow
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1797701407/Screenshot_2026-12-19_223759.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1797701439/Screenshot_2026-12-19_223630.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1797701405/Screenshot_2026-12-19_222247.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1797701422/Screenshot_2026-12-18_221618.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1797701420/Screenshot_2026-12-18_220413.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1797701448/Screenshot_2026-12-18_144604.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1797701444/Screenshot_2026-12-18_144422.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1797701438/Screenshot_2026-12-17_220801.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1797701434/Screenshot_2026-12-18_135641.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1797701410/Screenshot_2026-12-18_114415.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1797701444/Screenshot_2026-12-17_224822.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1797701438/Screenshot_2026-12-19_222312.png",
+  "https://res.cloudinary.com/rodlgosj/image/upload/v1797701407/Screenshot_2026-12-17_150525.png",
+  
   "https://res.cloudinary.com/rodlgosj/image/upload/v1787233423/Trails_s_end.png",
   "https://res.cloudinary.com/rodlgosj/image/upload/v1787233426/Poshanka.png",
   "https://res.cloudinary.com/rodlgosj/image/upload/v1787233427/Confront_Grandmother_Silk.png",
