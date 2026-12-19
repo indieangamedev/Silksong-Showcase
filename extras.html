@@ -48,8 +48,13 @@
       <option value="all">All</option>
     </select>
 
-    <button id="sort">
-      Sort: Encounter ↓
+    <select id="sortBy" aria-label="Sort by">
+      <option value="encounter">Sort: Encounter</option>
+      <option value="attempts">Sort: Attempts</option>
+    </select>
+
+    <button id="sortDir" aria-label="Toggle sort direction">
+      ↑ Oldest first
     </button>
 
   </div>
@@ -66,10 +71,24 @@ import { formatConfigText } from "./textConfig.js";
 const grid = document.getElementById("grid");
 const search = document.getElementById("search");
 const actFilter = document.getElementById("actFilter");
-const sortBtn = document.getElementById("sort");
+const sortBy = document.getElementById("sortBy");
+const sortDir = document.getElementById("sortDir");
 
 let currentCategory = "all";
+let sortKey = "encounter";
 let descending = false;
+
+const order = new Map(extraData.map((x, i) => [x, i]));
+
+const sortLabels = {
+  encounter: ["Oldest first", "Latest first"],
+  attempts: ["Fewest first", "Most first"]
+};
+
+function updateSortButton() {
+  sortDir.textContent =
+    (descending ? "↓ " : "↑ ") + sortLabels[sortKey][descending ? 1 : 0];
+}
 
 function buildCategoryOptions() {
 
@@ -103,6 +122,37 @@ function numericAttempt(x) {
   return match ? Number(match[0]) : NaN;
 }
 
+function sortRows(rows) {
+
+  return rows.sort((a, b) => {
+
+    const byEncounter = order.get(a) - order.get(b);
+
+    if (sortKey === "attempts") {
+
+      const na = numericAttempt(a.attempts);
+      const nb = numericAttempt(b.attempts);
+      const fa = Number.isFinite(na);
+      const fb = Number.isFinite(nb);
+
+      if (!fa && !fb) return byEncounter;
+      if (!fa) return 1;
+      if (!fb) return -1;
+
+      if (na !== nb) {
+        return descending ? nb - na : na - nb;
+      }
+
+      return byEncounter;
+
+    }
+
+    return descending ? -byEncounter : byEncounter;
+
+  });
+
+}
+
 function render() {
 
   const q = search.value.trim().toLowerCase();
@@ -126,30 +176,7 @@ function render() {
 
   });
 
-  if (descending) {
-
-    rows = [...rows].sort((a, b) => {
-
-      const aAttempts = numericAttempt(a.attempts);
-      const bAttempts = numericAttempt(b.attempts);
-
-      if (!Number.isFinite(aAttempts) && !Number.isFinite(bAttempts)) {
-        return 0;
-      }
-
-      if (!Number.isFinite(aAttempts)) {
-        return 1;
-      }
-
-      if (!Number.isFinite(bAttempts)) {
-        return -1;
-      }
-
-      return bAttempts - aAttempts;
-
-    });
-
-  }
+  sortRows(rows);
 
   grid.innerHTML = "";
 
@@ -230,22 +257,30 @@ actFilter.addEventListener("change", () => {
 
 });
 
-search.addEventListener("input", render);
+sortBy.addEventListener("change", () => {
 
-sortBtn.addEventListener("click", () => {
+  sortKey = sortBy.value;
 
-  descending = !descending;
-
-  sortBtn.textContent =
-    descending
-      ? "Sort: Attempts ↓"
-      : "Sort: Encounter ↓";
+  updateSortButton();
 
   render();
 
 });
 
+sortDir.addEventListener("click", () => {
+
+  descending = !descending;
+
+  updateSortButton();
+
+  render();
+
+});
+
+search.addEventListener("input", render);
+
 buildCategoryOptions();
+updateSortButton();
 render();
 
 </script>

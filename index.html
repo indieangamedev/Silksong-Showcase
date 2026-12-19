@@ -36,7 +36,11 @@
 <select id="actFilter" aria-label="Filter by act">
   <option value="all">All</option>
 </select>
-<button id="sort">Sort: Encounter ↓</button>
+<select id="sortBy" aria-label="Sort by">
+  <option value="encounter">Sort: Encounter</option>
+  <option value="attempts">Sort: Attempts</option>
+</select>
+<button id="sortDir" aria-label="Toggle sort direction">↑ Oldest first</button>
 </div>
 <section class="grid" id="grid"></section>
 </main>
@@ -47,8 +51,20 @@ import { formatConfigText } from "./textConfig.js";
 const grid=document.getElementById("grid");
 const search=document.getElementById("search");
 const actFilter=document.getElementById("actFilter");
-const sortBtn=document.getElementById("sort");
-let currentAct="all", descending=false;
+const sortBy=document.getElementById("sortBy");
+const sortDir=document.getElementById("sortDir");
+
+let currentAct="all", sortKey="encounter", descending=false;
+
+const order=new Map(bossData.map((x,i)=>[x,i]));
+const sortLabels={
+  encounter:["Oldest first","Latest first"],
+  attempts:["Fewest first","Most first"]
+};
+
+function updateSortButton(){
+  sortDir.textContent=(descending?"↓ ":"↑ ")+sortLabels[sortKey][descending?1:0];
+}
 
 function buildActOptions(){
   const acts=[...new Set(
@@ -83,13 +99,31 @@ function stats(){
   document.getElementById("mode").textContent=Object.keys(counts).filter(k=>counts[k]===max).join(", ");
 }
 
+function sortRows(rows){
+  return rows.sort((a,b)=>{
+    const byEncounter=order.get(a)-order.get(b);
+
+    if(sortKey==="attempts"){
+      const na=numericAttempt(a.attempts), nb=numericAttempt(b.attempts);
+      const fa=Number.isFinite(na), fb=Number.isFinite(nb);
+      if(!fa && !fb) return byEncounter;
+      if(!fa) return 1;
+      if(!fb) return -1;
+      if(na!==nb) return descending ? nb-na : na-nb;
+      return byEncounter;
+    }
+
+    return descending ? -byEncounter : byEncounter;
+  });
+}
+
 function render(){
   const q=search.value.trim().toLowerCase();
   let rows=bossData.filter(x=>
     (currentAct==="all" || x.act===currentAct) &&
     String(x.bossName).toLowerCase().includes(q)
   );
-  if(descending)rows=[...rows].sort((a,b)=>numericAttempt(b.attempts)-numericAttempt(a.attempts));
+  sortRows(rows);
   grid.innerHTML="";
   if(!rows.length){grid.innerHTML='<div class="empty">No matching bosses.</div>';return;}
   for(const x of rows){
@@ -132,14 +166,22 @@ actFilter.addEventListener("change",()=>{
   render();
 });
 
-search.addEventListener("input",render);
-sortBtn.addEventListener("click",()=>{
-  descending=!descending;
-  sortBtn.textContent=descending?"Sort: Attempts ↓":"Sort: Encounter ↓";
+sortBy.addEventListener("change",()=>{
+  sortKey=sortBy.value;
+  updateSortButton();
   render();
 });
 
+sortDir.addEventListener("click",()=>{
+  descending=!descending;
+  updateSortButton();
+  render();
+});
+
+search.addEventListener("input",render);
+
 buildActOptions();
+updateSortButton();
 stats();
 render();
 </script>
