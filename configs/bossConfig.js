@@ -18,7 +18,7 @@ const bossData = [
     "attempts": "2-3",
     "description": "Hit and run😅",
     "act": "Act 1",
-    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbZgyLPQxRwx9JE5-xOCYWP6CXTaZypUU-MVGp4RdpSyJ72FdHxzmo3arV&s=10"
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwDUGI8-sIFQlCrYIcGXIGK4aKISZiNvDWbzxhrkhr6g&s=10"
   },
   {
     "bossName": "Fourth Chorus",
@@ -39,7 +39,7 @@ const bossData = [
     "attempts": "12",
     "description": "First boss to make me struggle",
     "act": "Act 1",
-    "image": "https://tse1.mm.bing.net/th?q=Sister+Splinter+Hollow+Knight+Silksong+boss"
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnrGs_yWv3FKkOmOnBK8yUkq_zUaY0tjzzkz8vJTTz6qpAr8q1bVaxcog6&s=10"
   },
   {
     "bossName": "Skull Tyrant",
