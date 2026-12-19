@@ -355,6 +355,13 @@ const bossData = [
     "description": "\"Strip me of my sadness, landcrawler. May hope reign through your blade.\" \nABSOLUTE SHAWWWW!!!!",
     "act": "Sea of Sorrow",
     "image": "https://pbs.twimg.com/media/HZntru4XkAALrUv?format=jpg&name=large"
+  },
+  {
+    "bossName": "Plasmidia",
+    "attempts": "4",
+    "description": "Really hard boss fight, but really fun too",
+    "act": "Sea of Sorrow",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMe03Whh5L1bUA7eh2kiwMoIH3bdfYHnRsZbp6Dj7B2g&s=10"
   }
 ];
 
