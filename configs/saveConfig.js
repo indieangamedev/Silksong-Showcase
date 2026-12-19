@@ -32,6 +32,31 @@ const saveData = [
     "path": "6_100 Percent",
     "image": "https://res.cloudinary.com/rodlgosj/image/upload/v1787233425/Home_sweet_home.png"
   },
+  {
+    "title": "Broken ship escape",
+    "path": "7_Broken ship escape",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_WMx7xaymry5ldDOS0Ga4VwQW_DC_u9vmmNDaCI0uAA&s=10"
+  },
+  {
+    "title": "Captain Blueblood",
+    "path": "8_Captain Blueblood",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSid8rqzvMkiXVQJ8GNUElxT0sOEIVOIr1fMaxNk_lvrQ&s=10"
+  },
+  {
+    "title": "After captain Blueblood defeated",
+    "path": "9_After captain Blueblood defeated",
+    "image": "https://res.cloudinary.com/rodlgosj/image/upload/v1797701444/Screenshot_2026-12-18_144422.png"
+  },
+  {
+    "title": "Plasmidia fight",
+    "path": "10_Plasmidia fight",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMe03Whh5L1bUA7eh2kiwMoIH3bdfYHnRsZbp6Dj7B2g&s=10"
+  },
+  {
+    "title": "107%",
+    "path": "11_107%",
+    "image": "https://res.cloudinary.com/rodlgosj/image/upload/v1797701407/Screenshot_2026-12-19_223759.png"
+  }
 ];
 
 saveData.forEach((val) => {
