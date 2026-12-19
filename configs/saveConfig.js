@@ -54,7 +54,7 @@ const saveData = [
   },
   {
     "title": "107%",
-    "path": "11_107%",
+    "path": "11_107 Percent",
     "image": "https://res.cloudinary.com/rodlgosj/image/upload/v1797701407/Screenshot_2026-12-19_223759.png"
   }
 ];
