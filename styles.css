@@ -453,7 +453,50 @@ button.active{
   letter-spacing:normal;
   font-weight:500;
 }
-#actFilter option:checked{
-  background:var(--crimson);
-  color:var(--text);
+
+/* Fully styleable dropdown (Chrome / Edge 135+) */
+@supports (appearance:base-select){
+  #actFilter,
+  #actFilter::picker(select){
+    appearance:base-select;
+  }
+  #actFilter{
+    background-image:none;
+    padding:10px 16px;
+  }
+  #actFilter::picker-icon{
+    color:var(--gold);
+    margin-left:12px;
+    transition:rotate .15s;
+  }
+  #actFilter:open::picker-icon{rotate:180deg}
+
+  #actFilter::picker(select){
+    background:var(--ink);
+    border:1px solid var(--line-strong);
+    border-radius:2px;
+    padding:4px;
+    margin-top:4px;
+    box-shadow:var(--shadow);
+  }
+  #actFilter option{
+    padding:9px 14px;
+    border-radius:0;
+    cursor:pointer;
+  }
+  #actFilter option::checkmark{display:none}
+
+  #actFilter option:hover,
+  #actFilter option:focus-visible{
+    background:#e0b93a;
+    color:var(--ink);
+  }
+  #actFilter option:checked{
+    background:var(--crimson);
+    color:var(--text);
+  }
+  #actFilter option:checked:hover{
+    background:#e0b93a;
+    color:var(--ink);
+  }
 }
